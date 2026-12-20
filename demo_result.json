@@ -1,0 +1,89 @@
+{
+  "network": "stellar-testnet",
+  "agent_wallet": "GDW5NOLVVJSOBNHQ6FP7NKRBUXQCLBS6PG3APXH4HC3QJLOTBOMTQ66R",
+  "policy_fingerprint": "9674105c2e4aa224fd1a62748175d9a7b5c24d652098a508c9db6403539c8499",
+  "results": [
+    {
+      "purpose": "pay for market-data batch #41",
+      "amount_xlm": "2.5",
+      "destination": "GAFXTMY3YML7ZLCNJ2H77MXLR3K346UN7DXRDBRTOPSF6GJHFF7NJ3T6",
+      "approved": true,
+      "reasons": [
+        "within policy"
+      ],
+      "receipt_sha256": "93b1cdc0fcb1aac20eaf5d9bf17f1a453daea079ad1ae3ce8cc177176f76fe59",
+      "tx_hash": "b1027f858a0943e3890cb980c73e926b1ccd3c79b99840a0e72a358f3e283c95",
+      "ledger": 6344398,
+      "memo_verified_on_chain": true
+    },
+    {
+      "purpose": "pay for a year of data upfront",
+      "amount_xlm": "50",
+      "destination": "GAFXTMY3YML7ZLCNJ2H77MXLR3K346UN7DXRDBRTOPSF6GJHFF7NJ3T6",
+      "approved": false,
+      "reasons": [
+        "amount exceeds per-transaction cap 5 XLM",
+        "daily cap 20 XLM would be exceeded",
+        "task envelope 12 XLM exhausted for research-2026-12-20"
+      ],
+      "receipt_sha256": "398a0fa716eece9d0ee5125fbf0d3184cae065511d8de4c3d63a2e2c1b1f20f8"
+    },
+    {
+      "purpose": "tip an unknown account",
+      "amount_xlm": "1",
+      "destination": "GDRAIO722AFNB4MV4ZE2M6QRCVTQ5PT5LACD5CRXTRVMFFCTJRZSFBV7",
+      "approved": false,
+      "reasons": [
+        "destination not in allowlist"
+      ],
+      "receipt_sha256": "3ae35d8a1dfca7708c3fe3bf2838bc2fe09c74732e9cb4e8bd6799c45d6f60f0"
+    },
+    {
+      "purpose": "pay for market-data batch #41",
+      "amount_xlm": "2.5",
+      "destination": "GAFXTMY3YML7ZLCNJ2H77MXLR3K346UN7DXRDBRTOPSF6GJHFF7NJ3T6",
+      "approved": false,
+      "reasons": [
+        "duplicate idempotency key (replay blocked)"
+      ],
+      "receipt_sha256": "3c1b7befedb8ce9054b10e12dd75575f63e0cda355838d6d0e628d2f893cd442"
+    },
+    {
+      "purpose": "second data batch #42",
+      "amount_xlm": "4",
+      "destination": "GAFXTMY3YML7ZLCNJ2H77MXLR3K346UN7DXRDBRTOPSF6GJHFF7NJ3T6",
+      "approved": true,
+      "reasons": [
+        "within policy"
+      ],
+      "receipt_sha256": "c9c02f1af8b221bfcc5b8535451a354d45a75e4212d46d2345186c31ad74f7d3",
+      "tx_hash": "eedf7abbbda645f1322e556b2408662be873394f46ea870f435cb1ddabdcd3a9",
+      "ledger": 6344399,
+      "memo_verified_on_chain": true
+    },
+    {
+      "purpose": "third data batch #43",
+      "amount_xlm": "4",
+      "destination": "GAFXTMY3YML7ZLCNJ2H77MXLR3K346UN7DXRDBRTOPSF6GJHFF7NJ3T6",
+      "approved": true,
+      "reasons": [
+        "within policy"
+      ],
+      "receipt_sha256": "8ea1d962a47e024ae1e4e0e2f9e1ec340aced5676f327c64fd67f6d75c188265",
+      "tx_hash": "c459574c401636a9afd0b4decc5023c3bf5725443df50dfd8edc6d633afb53e1",
+      "ledger": 6344400,
+      "memo_verified_on_chain": true
+    },
+    {
+      "purpose": "fourth data batch #44",
+      "amount_xlm": "4",
+      "destination": "GAFXTMY3YML7ZLCNJ2H77MXLR3K346UN7DXRDBRTOPSF6GJHFF7NJ3T6",
+      "approved": false,
+      "reasons": [
+        "task envelope 12 XLM exhausted for research-2026-12-20"
+      ],
+      "receipt_sha256": "4c49665ee481370235f2f366e38e7628e3941aaa353c727d66be55df087b6a08"
+    }
+  ],
+  "agent_balance_after": "9989.4999700"
+}
