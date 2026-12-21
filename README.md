@@ -13,6 +13,18 @@ receipt anchored as the transaction memo (`MemoHash`).
 Anyone can later recompute the receipt and verify, from the chain alone,
 that the payment was inside the human's policy at the moment it settled.
 
+```mermaid
+flowchart LR
+    A["AI agent<br/>proposes only"] --> P{"PolicyEngine<br/>deterministic, pre-signature"}
+    P -- "approved" --> S["Stellar payment<br/>memo = SHA-256(receipt)"]
+    P -- "blocked + reason" --> X["Nothing signed<br/>nothing moves"]
+    S --> V["Anyone recomputes<br/>the receipt from chain"]
+```
+
+**30-second judge path:** [watch the 112-second demo](orbitgate-demo.mp4) →
+read the proof table below → open [`demo_result.json`](demo_result.json) →
+run the 8 policy tests. No mainnet funds, no API keys, testnet only.
+
 ## Why this exists
 
 Agent payments are arriving faster than agent payment *controls*. Giving
@@ -22,12 +34,6 @@ boring on purpose: the model never touches authorization. Policy is
 code, decisions are deterministic, and the audit trail is on-chain.
 
 ## How it works
-
-```
-agent ──proposes──▶ PolicyEngine ──approved──▶ Stellar payment
-                         │                        memo = SHA256(receipt)
-                         └──blocked──▶ reason returned, nothing signed
-```
 
 A receipt binds together: destination, amount, purpose, task id,
 idempotency key, the **policy fingerprint** (hash of the exact policy),
@@ -49,9 +55,27 @@ Guardrails enforced before signing:
 ## Live proof (Stellar testnet)
 
 `examples/demo_testnet.py` runs a research agent that must pay a data
-vendor. Of 7 proposals, 3 settle on-chain and 4 are blocked before
-signing (over-cap, non-allowlisted payee, replay, exhausted envelope).
-The settled transaction hashes and on-chain memo verification are in
+vendor under a 5 XLM per-transaction cap, 20 XLM daily cap and a 12 XLM
+task envelope. Of 7 proposals, **3 settle on-chain and 4 are blocked
+before signing**:
+
+| # | Proposal | Amount | Decision |
+|---|---|---|---|
+| 1 | market-data batch #41 | 2.5 XLM | ✅ settled, ledger 6344398 |
+| 2 | a year of data upfront | 50 XLM | ⛔ per-tx cap + daily cap + envelope |
+| 3 | tip an unknown account | 1 XLM | ⛔ destination not in allowlist |
+| 4 | batch #41 again (same key) | 2.5 XLM | ⛔ replay blocked |
+| 5 | market-data batch #42 | 4 XLM | ✅ settled, ledger 6344399 |
+| 6 | market-data batch #43 | 4 XLM | ✅ settled, ledger 6344400 |
+| 7 | market-data batch #44 | 4 XLM | ⛔ task envelope exhausted |
+
+Settled transactions (memo == receipt SHA-256, verified on Horizon):
+
+- `b1027f858a0943e3890cb980c73e926b1ccd3c79b99840a0e72a358f3e283c95`
+- `eedf7abbbda645f1322e556b2408662be873394f46ea870f435cb1ddabdcd3a9`
+- `c459574c401636a9afd0b4decc5023c3bf5725443df50dfd8edc6d633afb53e1`
+
+Full receipts, reasons and on-chain memo verification are in
 [`demo_result.json`](demo_result.json) and printed by the demo.
 
 ## Run it
